@@ -57,3 +57,4 @@
 - **2026-11-27 17:08:** Replaced product image for "Salicylic Acid Blemish Cleanser" with user-provided 2% Salicylic Acid BHA cleanser bottle photo.
 - **2026-11-27 17:11:** Replaced product image for "Moisturizing Cream in Jar" with user-provided luxury moisturizing cream jar photo.
 - **2026-11-27 17:17:** Updated store contact info in Footer to Kathmandu, New Road and phone to +977 9767987322.
+- **2026-11-30 10:58:** Configured Vercel serverless build rules (`backend/vercel.json`), SPA routing rewrites (`frontend/vercel.json`), and database connection pooling for serverless deployment.

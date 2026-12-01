@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, CheckCircle, Clock, Package, Truck, CheckCheck, XCircle, AlertCircle } from 'lucide-react';
 import api from '../services/api';
+import { getImageSrc } from '../utils/imageUrl';
 
 const OrderDetails = () => {
   const { id } = useParams();
@@ -50,13 +51,6 @@ const OrderDetails = () => {
     } finally {
       setCancelling(false);
     }
-  };
-
-  const getImageSrc = (imgPath) => {
-    if (!imgPath) return '/images/hero-banner.jpg';
-    if (imgPath.startsWith('http')) return imgPath;
-    if (imgPath.startsWith('/uploads')) return `http://localhost:5000${imgPath}`;
-    return imgPath;
   };
 
   if (loading) {

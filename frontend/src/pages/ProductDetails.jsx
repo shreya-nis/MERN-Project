@@ -4,6 +4,7 @@ import { ArrowLeft, ShoppingBag, ShieldCheck, Check, Sparkles, AlertCircle } fro
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { getImageSrc } from '../utils/imageUrl';
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -35,13 +36,6 @@ const ProductDetails = () => {
 
     fetchProduct();
   }, [id]);
-
-  const getImageSrc = (imgPath) => {
-    if (!imgPath) return '/images/hero-banner.jpg';
-    if (imgPath.startsWith('http')) return imgPath;
-    if (imgPath.startsWith('/uploads')) return `http://localhost:5000${imgPath}`;
-    return imgPath;
-  };
 
   const handleAddToCart = async () => {
     if (!user) {

@@ -9,7 +9,7 @@ const sendTokenResponse = (user, statusCode, res, message = 'Success') => {
     { expiresIn: process.env.JWT_EXPIRES_IN || '1d' }
   );
 
-  const isProduction = process.env.NODE_ENV === 'production';
+  const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
   const cookieOptions = {
     expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
     httpOnly: true,
@@ -139,9 +139,12 @@ exports.login = async (req, res, next) => {
 // @route   POST /api/auth/logout
 // @access  Public / Authenticated
 exports.logout = (req, res) => {
+  const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
   res.cookie('token', 'none', {
     expires: new Date(Date.now() + 5 * 1000),
     httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
   });
 
   res.status(200).json({

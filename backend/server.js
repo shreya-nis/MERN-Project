@@ -9,10 +9,12 @@ const errorHandler = require('./middleware/error');
 // Load environment variables
 dotenv.config();
 
-// Connect to MongoDB
-connectDB();
-
 const app = express();
+
+// Connect immediately when running locally as standalone server
+if (require.main === module) {
+  connectDB().catch((err) => console.error('Initial MongoDB connection failed:', err.message));
+}
 
 // Body parser
 app.use(express.json());
@@ -59,6 +61,31 @@ app.get('/', (req, res) => {
       admin: '/api/admin',
     },
   });
+});
+
+// Ensure MongoDB connection is ready for all API routes (critical on serverless cold starts)
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/' || req.path === '/health') {
+    return next();
+  }
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: 'Database connection failed. Verify MONGO_URI and Atlas Network Access (0.0.0.0/0).',
+    });
+  }
+});
+
+// API health checks
+app.get('/api', (req, res) => {
+  res.json({ status: 'online', message: 'GlowSkin API is running' });
+});
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'online', message: 'GlowSkin API is healthy' });
 });
 
 // API Routes

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Plus, Edit, Trash2, CheckCircle2, XCircle } from 'lucide-react';
 import AdminLayout from '../../components/AdminLayout';
 import api from '../../services/api';
+import { getImageSrc } from '../../utils/imageUrl';
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]);
@@ -38,13 +39,6 @@ const AdminProducts = () => {
     } catch (err) {
       alert(err.message || 'Failed to remove product');
     }
-  };
-
-  const getImageSrc = (imgPath) => {
-    if (!imgPath) return '/images/hero-banner.jpg';
-    if (imgPath.startsWith('http')) return imgPath;
-    if (imgPath.startsWith('/uploads')) return `http://localhost:5000${imgPath}`;
-    return imgPath;
   };
 
   return (

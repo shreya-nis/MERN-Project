@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle, Package, Truck, CheckCheck, XCircle, AlertCircle, Save } from 'lucide-react';
 import AdminLayout from '../../components/AdminLayout';
 import api from '../../services/api';
+import { getImageSrc } from '../../utils/imageUrl';
 
 const AdminOrderDetails = () => {
   const { id } = useParams();
@@ -69,13 +70,6 @@ const AdminOrderDetails = () => {
     } finally {
       setUpdating(false);
     }
-  };
-
-  const getImageSrc = (imgPath) => {
-    if (!imgPath) return '/images/hero-banner.jpg';
-    if (imgPath.startsWith('http')) return imgPath;
-    if (imgPath.startsWith('/uploads')) return `http://localhost:5000${imgPath}`;
-    return imgPath;
   };
 
   if (loading) {

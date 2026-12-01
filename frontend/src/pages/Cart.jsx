@@ -2,17 +2,11 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, ArrowRight, ShoppingBag, ShieldCheck, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { getImageSrc } from '../utils/imageUrl';
 
 const Cart = () => {
   const { cart, updateQuantity, removeFromCart, clearCart, loading } = useCart();
   const navigate = useNavigate();
-
-  const getImageSrc = (imgPath) => {
-    if (!imgPath) return '/images/hero-banner.jpg';
-    if (imgPath.startsWith('http')) return imgPath;
-    if (imgPath.startsWith('/uploads')) return `http://localhost:5000${imgPath}`;
-    return imgPath;
-  };
 
   if (loading) {
     return (

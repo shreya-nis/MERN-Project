@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Eye, Check } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { getImageSrc } from '../utils/imageUrl';
 
 const ProductCard = ({ product }) => {
   const { user } = useAuth();
@@ -10,14 +11,6 @@ const ProductCard = ({ product }) => {
   const navigate = useNavigate();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
-
-  // Helper for image src (relative upload or direct)
-  const getImageSrc = (imgPath) => {
-    if (!imgPath) return '/images/hero-banner.jpg';
-    if (imgPath.startsWith('http')) return imgPath;
-    if (imgPath.startsWith('/uploads')) return `http://localhost:5000${imgPath}`;
-    return imgPath;
-  };
 
   const handleAddToCart = async (e) => {
     e.preventDefault();

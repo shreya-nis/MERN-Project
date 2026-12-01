@@ -1,22 +1,41 @@
 const mongoose = require('mongoose');
 
-let isConnected = false;
+let cached = global.__mongooseConn;
+if (!cached) {
+  cached = global.__mongooseConn = { conn: null, promise: null };
+}
 
 const connectDB = async () => {
-  if (isConnected || mongoose.connection.readyState === 1) {
-    return;
+  if (cached.conn || mongoose.connection.readyState === 1) {
+    return cached.conn || mongoose.connection;
+  }
+
+  if (!cached.promise) {
+    const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/skincare_store';
+    cached.promise = mongoose
+      .connect(uri, {
+        bufferCommands: true,
+      })
+      .then((m) => {
+        console.log(`MongoDB Connected: ${m.connection.host}`);
+        return m;
+      })
+      .catch((error) => {
+        cached.promise = null;
+        console.error(`MongoDB connection error: ${error.message}`);
+        throw error;
+      });
   }
 
   try {
-    const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/skincare_store');
-    isConnected = conn.connections[0].readyState;
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    cached.conn = await cached.promise;
+    return cached.conn;
   } catch (error) {
-    console.error(`MongoDB connection error: ${error.message}`);
     // In serverless environments, do not process.exit(1) directly
-    if (process.env.NODE_ENV !== 'production') {
+    if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
       process.exit(1);
     }
+    throw error;
   }
 };
 
